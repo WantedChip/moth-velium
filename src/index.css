@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stage-void: #090b14;
+  --color-paper-z0: #161a2b;
+  --color-paper-z1: #232942;
+  --color-paper-z2: #313959;
+  --color-paper-z3: #121118;
+  --color-paper-rim: #f2eadc;
+
+  --color-vellum: #f4ede1;
+  --color-vellum-muted: #e4d8c3;
+  --color-ink: #1a1822;
+  --color-ink-subtle: #534d5e;
+  --color-curtain: #18131d;
+  --color-brass: #d4a259;
+  --color-brass-dim: #7d5d31;
+  --color-crimson: #9e2a2b;
+  --color-amber-glow: #f6b44c;
+  --color-light-core: #fff4d2;
+  --color-light-ember: #c85a32;
+  --color-vellum-glyph: #7ae0c3;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --ui-vellum: #f4ede1;
+  --ui-vellum-muted: #e4d8c3;
+  --ui-ink: #1a1822;
+  --ui-ink-subtle: #534d5e;
+  --ui-curtain: #18131d;
+  --ui-text-light: #f4ede1;
+  --ui-text-muted: #b8aec4;
+  --ui-border-card: rgba(26, 24, 34, 0.22);
+
+  --text-hero: clamp(2.5rem, 5vw, 4.25rem);
+  --text-act: 1.75rem;
+  --text-card-title: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-micro: 0.75rem;
+
+  --radius-card: 2px;
+
+  --shadow-playbill:
+    0 8px 24px rgba(5, 6, 12, 0.55),
+    0 1px 0 rgba(255, 244, 210, 0.25) inset;
+  --shadow-brass-btn:
+    0 4px 0 #7d5d31,
+    0 10px 20px rgba(5, 6, 12, 0.45);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #090b14;
+    color: var(--ui-text-light);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.curtain-panel-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(5, 6, 12, 0.34) 0px,
+      rgba(5, 6, 12, 0.04) 22px,
+      rgba(158, 42, 43, 0.14) 44px,
+      rgba(5, 6, 12, 0.38) 68px
+    ),
+    linear-gradient(90deg, #120d16 0%, #261019 42%, #3a121b 82%, #1d0c13 100%);
+  box-shadow: inset -18px 0 36px rgba(5, 6, 12, 0.62);
+}
+
+.curtain-panel-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(5, 6, 12, 0.38) 0px,
+      rgba(158, 42, 43, 0.14) 24px,
+      rgba(5, 6, 12, 0.04) 46px,
+      rgba(5, 6, 12, 0.34) 68px
+    ),
+    linear-gradient(270deg, #120d16 0%, #261019 42%, #3a121b 82%, #1d0c13 100%);
+  box-shadow: inset 18px 0 36px rgba(5, 6, 12, 0.62);
+}
+
+.curtain-seam-glow {
+  background: linear-gradient(
+    90deg,
+    rgba(246, 180, 76, 0) 0%,
+    rgba(246, 180, 76, 0.14) 44%,
+    rgba(255, 244, 210, 0.32) 50%,
+    rgba(246, 180, 76, 0.14) 56%,
+    rgba(246, 180, 76, 0) 100%
+  );
+}
+
+.curtain-center-scrim {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 50%,
+    rgba(16, 11, 18, 0.72) 0%,
+    rgba(16, 11, 18, 0.42) 52%,
+    rgba(16, 11, 18, 0) 100%
+  );
+}
+
+.curtain-footer-scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(12, 8, 14, 0.78) 0%,
+    rgba(12, 8, 14, 0.35) 55%,
+    rgba(12, 8, 14, 0) 100%
+  );
+}
+
+.curtain-btn-brass {
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #e1b670 0%, #d4a259 58%, #bc8a41 100%);
+  color: var(--ui-ink);
+  box-shadow: var(--shadow-brass-btn);
+  border: 1px solid #f4ede1;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.curtain-btn-brass:hover {
+  filter: brightness(1.06);
+}
+
+.curtain-btn-brass:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #7d5d31,
+    0 6px 14px rgba(5, 6, 12, 0.45);
+}
+
+.curtain-btn-brass:focus-visible {
+  outline: 2px solid #fff4d2;
+  outline-offset: 3px;
+}
+
+.playbill-card {
+  background-color: var(--ui-vellum);
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-playbill);
+}
+
+.loader-ember {
+  box-shadow:
+    0 0 8px 1px rgba(246, 180, 76, 0.85),
+    0 0 18px 2px rgba(200, 90, 50, 0.45);
+}
+
